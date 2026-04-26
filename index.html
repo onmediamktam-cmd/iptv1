@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamMax IPTV — +80.000 Canais em 4K Ultra HD</title>
+  <meta name="description" content="O maior serviço de IPTV do Brasil. Assista +80.000 canais, filmes e séries em 4K em qualquer dispositivo. Cancele quando quiser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #08080f;
+      --surface:   rgba(255,255,255,0.04);
+      --surface2:  rgba(255,255,255,0.07);
+      --border:    rgba(255,255,255,0.08);
+      --text:      #f0f0ff;
+      --muted:     #8a8f98;
+      --cyan:      #00e5ff;
+      --purple:    #a855f7;
+      --green:     #22c55e;
+      --red:       #ef4444;
+      --radius:    16px;
+      --nav-h:     70px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLLBAR ──────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 99px; }
+
+    /* ── AMBIENT BLOBS ──────────────────────────── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: rgba(168,85,247,0.12); top: -100px; right: -100px; animation-delay: 0s; }
+    .blob-2 { width: 600px; height: 600px; background: rgba(0,229,255,0.08); bottom: 200px; left: -150px; animation-delay: -4s; }
+    .blob-3 { width: 300px; height: 300px; background: rgba(34,197,94,0.07); top: 50%; right: 10%; animation-delay: -8s; }
+
+    @keyframes blobFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8,8,15,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo span { -webkit-text-fill-color: var(--text); }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-nav {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-h) + 60px) 5% 80px;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('3.webp') center/cover no-repeat;
+      opacity: 0.12;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--bg) 100%),
+                  linear-gradient(to right, var(--bg) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s ease both;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+    .hero-title .glow-cyan {
+      background: linear-gradient(135deg, var(--cyan) 30%, #00bcd4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(0,229,255,0.5));
+    }
+    .hero-title .glow-purple {
+      background: linear-gradient(135deg, var(--purple), #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(168,85,247,0.5));
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 520px;
+      margin-bottom: 40px;
+      animation: fadeDown 0.6s 0.2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeDown 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 32px;
+      border-radius: 99px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(0,229,255,0.3), 0 0 60px rgba(168,85,247,0.15);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(0,229,255,0.5), 0 0 100px rgba(168,85,247,0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 15px 30px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.15);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .hero-trust {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: fadeDown 0.6s 0.4s ease both;
+    }
+    .stars { color: #fbbf24; font-size: 18px; letter-spacing: 2px; }
+    .trust-text { font-size: 13px; color: var(--muted); }
+    .trust-text strong { color: var(--text); }
+    .trust-sep { width: 1px; height: 28px; background: var(--border); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HERO IMAGE ─────────────────────────────── */
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52%;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 5%;
+      pointer-events: none;
+    }
+    .hero-visual img {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 1px rgba(0,229,255,0.15),
+        0 0 60px rgba(0,229,255,0.1),
+        0 40px 80px rgba(0,0,0,0.6);
+      animation: floatImg 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatImg {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-18px); }
+    }
+
+    /* ── STATS BAR ──────────────────────────────── */
+    #stats {
+      position: relative;
+      z-index: 1;
+      padding: 0 5% 80px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stat-item {
+      background: var(--surface);
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s;
+    }
+    .stat-item:hover { background: var(--surface2); }
+    .stat-num {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* ── SECTION COMMONS ────────────────────────── */
+    section { position: relative; z-index: 1; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── FEATURES ───────────────────────────────── */
+    #features { padding: 80px 5%; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,229,255,0.3);
+      box-shadow: 0 0 30px rgba(0,229,255,0.08), 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .feature-card.purple:hover {
+      border-color: rgba(168,85,247,0.4);
+      box-shadow: 0 0 30px rgba(168,85,247,0.1), 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .feature-card.green:hover {
+      border-color: rgba(34,197,94,0.4);
+      box-shadow: 0 0 30px rgba(34,197,94,0.1), 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .ic-cyan   { background: rgba(0,229,255,0.12); }
+    .ic-purple { background: rgba(168,85,247,0.12); }
+    .ic-green  { background: rgba(34,197,94,0.12); }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── CONTENT SHOWCASE ───────────────────────── */
+    #content { padding: 80px 5%; }
+
+    .showcase-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .showcase-text h2 {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .showcase-text p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .check-list li::before {
+      content: '';
+      width: 20px; height: 20px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.4);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 10l3.5 3.5L15 7' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 14px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .poster-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      aspect-ratio: 2/3;
+    }
+    .poster-item:first-child { aspect-ratio: auto; grid-column: span 2; aspect-ratio: 16/9; }
+    .poster-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px rgba(168,85,247,0.25);
+      border-color: rgba(168,85,247,0.3);
+    }
+    .poster-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── CHANNELS ───────────────────────────────── */
+    #channels { padding: 80px 5%; }
+
+    .channels-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .channels-img {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0,229,255,0.15);
+      box-shadow: 0 0 40px rgba(0,229,255,0.08), 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .channels-img img { width: 100%; display: block; }
+
+    .channels-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .ch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ch-badge-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .dot-red    { background: #ef4444; }
+    .dot-orange { background: #f97316; }
+    .dot-green  { background: #22c55e; }
+    .dot-blue   { background: #3b82f6; }
+    .dot-cyan   { background: var(--cyan); }
+
+    .sports-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .sport-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .sport-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-3px); }
+    .sport-card img { width: 100%; height: 100px; object-fit: cover; display: block; }
+
+    /* ── HOW IT WORKS ───────────────────────────── */
+    #how { padding: 80px 5%; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0,229,255,0.3), rgba(168,85,247,0.3), transparent);
+    }
+
+    .step {
+      text-align: center;
+      padding: 24px;
+    }
+    .step-num {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num-1 { background: rgba(0,229,255,0.12); border: 2px solid rgba(0,229,255,0.4); color: var(--cyan); box-shadow: 0 0 20px rgba(0,229,255,0.2); }
+    .step-num-2 { background: rgba(168,85,247,0.12); border: 2px solid rgba(168,85,247,0.4); color: var(--purple); box-shadow: 0 0 20px rgba(168,85,247,0.2); }
+    .step-num-3 { background: rgba(34,197,94,0.12); border: 2px solid rgba(34,197,94,0.4); color: var(--green); box-shadow: 0 0 20px rgba(34,197,94,0.2); }
+    .step-num-4 { background: rgba(251,191,36,0.12); border: 2px solid rgba(251,191,36,0.4); color: #fbbf24; box-shadow: 0 0 20px rgba(251,191,36,0.2); }
+
+    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .step p  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PRICING ────────────────────────────────── */
+    #pricing { padding: 80px 5%; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px 40px;
+      position: relative;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+    }
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .plan-card:hover { transform: translateY(-8px); }
+
+    .plan-card.featured {
+      border-color: rgba(0,229,255,0.4);
+      box-shadow:
+        0 0 0 1px rgba(0,229,255,0.15),
+        0 0 60px rgba(0,229,255,0.12),
+        0 0 120px rgba(168,85,247,0.08),
+        0 40px 80px rgba(0,0,0,0.4);
+      transform: scale(1.04);
+    }
+    .plan-card.featured::before {
+      background: linear-gradient(135deg, rgba(0,229,255,0.08) 0%, rgba(168,85,247,0.05) 100%);
+    }
+    .plan-card.featured:hover { transform: scale(1.04) translateY(-8px); }
+
+    .plan-popular {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .plan-name.cyan   { color: var(--cyan); }
+    .plan-name.purple { color: var(--purple); }
+    .plan-name.green  { color: var(--green); }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .plan-currency { font-size: 22px; font-weight: 700; color: var(--muted); }
+    .plan-amount {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+    .plan-amount.cyan   { color: var(--cyan); }
+    .plan-amount.purple {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .plan-amount.green  { color: var(--green); }
+    .plan-period { font-size: 14px; color: var(--muted); align-self: flex-end; margin-bottom: 6px; }
+
+    .plan-billing {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .plan-economy {
+      display: inline-block;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .plan-features li svg { flex-shrink: 0; }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn-plan-featured {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff;
+      box-shadow: 0 0 30px rgba(0,229,255,0.3);
+    }
+    .btn-plan-featured:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.45); }
+    .btn-plan-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-plan-outline:hover { background: var(--surface2); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    .plan-guarantee {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .plan-guarantee strong { color: var(--text); }
+
+    /* ── TESTIMONIALS ───────────────────────────── */
+    #testimonials { padding: 80px 5%; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .testi-card:hover {
+      border-color: rgba(0,229,255,0.2);
+      transform: translateY(-4px);
+    }
+
+    .testi-stars { color: #fbbf24; font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-text {
+      font-size: 15px;
+      color: rgba(240,240,255,0.85);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 700; }
+    .testi-city { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── DEVICES ────────────────────────────────── */
+    #devices { padding: 80px 5%; }
+
+    .devices-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .device-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .device-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .device-item:hover {
+      border-color: rgba(0,229,255,0.25);
+      transform: translateY(-3px);
+    }
+    .device-icon { font-size: 32px; margin-bottom: 10px; }
+    .device-name { font-size: 13px; font-weight: 600; }
+
+    .devices-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0,229,255,0.12);
+      box-shadow: 0 0 60px rgba(0,229,255,0.07), 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .devices-img img { width: 100%; display: block; }
+
+    /* ── FAQ ────────────────────────────────────── */
+    #faq { padding: 80px 5%; }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: rgba(0,229,255,0.25); }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      user-select: none;
+      gap: 16px;
+    }
+    .faq-q:hover { background: var(--surface2); }
+
+    .faq-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(0,229,255,0.12);
+      border-color: rgba(0,229,255,0.3);
+    }
+    .faq-icon svg { transition: stroke 0.2s; }
+    .faq-item.open .faq-icon svg { stroke: var(--cyan); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1), padding 0.3s;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 24px 20px;
+    }
+
+    /* ── FINAL CTA ──────────────────────────────── */
+    #cta {
+      padding: 80px 5% 100px;
+    }
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 28px;
+      padding: 80px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0,229,255,0.06), 0 0 160px rgba(168,85,247,0.04);
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 20%; right: 20%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--cyan), var(--purple), transparent);
+    }
+    .cta-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+      top: -200px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .cta-box p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 48px 5%;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+
+    /* ── SCROLL REVEAL ──────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-visual { display: none; }
+      .hero-content { max-width: 100%; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-wrap, .channels-showcase, .devices-wrap { grid-template-columns: 1fr; }
+      .poster-grid { grid-template-columns: repeat(2, 1fr); }
+      .poster-item:first-child { grid-column: span 2; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 440px; }
+      .plan-card.featured { transform: none; }
+      .plan-card.featured:hover { transform: translateY(-8px); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid::before { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-h: 60px; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .device-list { grid-template-columns: repeat(2, 1fr); }
+      .sports-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── WHATSAPP BTN ───────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      z-index: 999;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.7);
+    }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient blobs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <!-- WhatsApp float -->
+  <a href="https://wa.me/5500000000000" class="wa-float" aria-label="Fale pelo WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Stream<span>Max</span></div>
+    <div class="nav-links">
+      <a href="#features">Recursos</a>
+      <a href="#content">Conteúdo</a>
+      <a href="#pricing">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <a href="#pricing" class="btn-nav">Ver Planos</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-visual" aria-hidden="true">
+      <img src="1.webp" alt="Interface IPTV em Smart TV" loading="eager" />
+    </div>
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Sinal ativo 24/7 — Disponível agora
+      </div>
+      <h1 class="hero-title">
+        Toda a TV<br/>
+        que você<br/>
+        <span class="glow-cyan">queria ter</span><br/>
+        <span class="glow-purple">de verdade.</span>
+      </h1>
+      <p class="hero-sub">
+        +80.000 canais ao vivo, filmes, séries e esportes em 4K Ultra HD. Funciona em qualquer dispositivo. Cancele quando quiser.
+      </p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Assinar Agora
+        </a>
+        <a href="https://wa.me/5500000000000" class="btn-secondary" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="stars">★★★★★</span>
+        <span class="trust-text"><strong>+50.000</strong> assinantes ativos</span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-text"><strong>98%</strong> de satisfação</span>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <span class="trust-text">Sem fidelidade</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">80K+</div>
+        <div class="stat-label">Canais ao Vivo</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Filmes e Séries</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">4K</div>
+        <div class="stat-label">Ultra HD</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">Uptime Garantido</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-header reveal">
+      <span class="section-tag">Por que StreamMax</span>
+      <h2 class="section-title">Tudo que você precisa,<br/>sem complicação</h2>
+      <p class="section-sub">Uma plataforma, todos os conteúdos. Sem taxa de instalação, sem fidelidade e sem burocracia.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon ic-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Qualidade 4K Ultra HD</h3>
+        <p>Resolução máxima em qualquer canal. Imagem nítida, som perfeito e sem travamentos com nossa tecnologia de streaming estável.</p>
+      </div>
+      <div class="feature-card purple reveal reveal-delay-1">
+        <div class="feature-icon ic-purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>+80.000 Canais ao Vivo</h3>
+        <p>Canais nacionais e internacionais, incluindo Globo, Record, SBT, Premiere, ESPN, SporTV, Discovery, Disney e muito mais.</p>
+      </div>
+      <div class="feature-card green reveal reveal-delay-2">
+        <div class="feature-icon ic-green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Instalação Imediata</h3>
+        <p>Receba o acesso em até 5 minutos após o pagamento. Sem técnico, sem enrolação — você configura sozinho em qualquer aparelho.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon ic-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Sem Fidelidade</h3>
+        <p>Cancele quando quiser, sem multa e sem dor de cabeça. Você assina mês a mês ou aproveita descontos nos planos maiores.</p>
+      </div>
+      <div class="feature-card purple reveal reveal-delay-2">
+        <div class="feature-icon ic-purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Múltiplos Acessos</h3>
+        <p>Use em até 2 telas simultaneamente. Toda a família assistindo ao mesmo tempo, cada um no seu dispositivo favorito.</p>
+      </div>
+      <div class="feature-card green reveal reveal-delay-3">
+        <div class="feature-icon ic-green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6A16 16 0 0 0 12 12a16 16 0 0 0 3.4 4.09l.46-.46a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>Suporte 24h pelo WhatsApp</h3>
+        <p>Nossa equipe está disponível 24 horas por dia, 7 dias por semana. Resposta em menos de 5 minutos no WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT SHOWCASE -->
+  <section id="content">
+    <div class="showcase-wrap">
+      <div class="showcase-text reveal">
+        <span class="section-tag">Conteúdo Ilimitado</span>
+        <h2>Filmes, séries e esportes.<br/>Tudo num só lugar.</h2>
+        <p>Acesso imediato a um catálogo gigante de filmes e séries internacionais, além dos melhores canais de esporte do país — ao vivo e sem cortes.</p>
+        <ul class="check-list">
+          <li>Catálogo atualizado toda semana com lançamentos</li>
+          <li>Jogos ao vivo pelo Premiere, Globo e ESPN</li>
+          <li>Conteúdo em português, inglês e legendado</li>
+          <li>Sem limite de horas assistidas por mês</li>
+          <li>Séries completas, temporada por temporada</li>
+        </ul>
+      </div>
+      <div class="poster-grid reveal reveal-delay-2">
+        <div class="poster-item">
+          <img src="6.webp" alt="Streaming ao vivo" loading="lazy" />
+        </div>
+        <div class="poster-item">
+          <img src="11.webp" alt="Star Wars" loading="lazy" />
+        </div>
+        <div class="poster-item">
+          <img src="12.webp" alt="Beetlejuice" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section id="channels">
+    <div class="channels-showcase">
+      <div class="channels-img reveal">
+        <img src="2.webp" alt="Canais disponíveis: Netflix, GloboPlay, ESPN, UFC, Premiere" loading="lazy" />
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="section-tag">Canais Incluídos</span>
+        <h2 class="section-title" style="text-align:left; margin-bottom:16px;">Os melhores<br/>canais do Brasil.</h2>
+        <p style="color:var(--muted); font-size:16px; line-height:1.7; margin-bottom:28px;">Assista todos os canais abertos, fechados e esportivos — sem precisar de operadora de TV a cabo.</p>
+        <div class="channels-badges">
+          <span class="ch-badge"><span class="ch-badge-dot dot-red"></span>Premiere</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-orange"></span>ESPN</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-blue"></span>SporTV</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-cyan"></span>Band Sports</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-green"></span>Globo</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-red"></span>Record</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-orange"></span>SBT</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-blue"></span>Discovery</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-cyan"></span>Disney</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-green"></span>History</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-red"></span>UFC</span>
+          <span class="ch-badge"><span class="ch-badge-dot dot-blue"></span>+80.000 canais</span>
+        </div>
+        <div class="sports-grid">
+          <div class="sport-card">
+            <img src="8.webp" alt="Premiere" loading="lazy" />
+          </div>
+          <div class="sport-card">
+            <img src="9.webp" alt="ESPN" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section-header reveal">
+      <span class="section-tag">Como Funciona</span>
+      <h2 class="section-title">Pronto em 4 passos simples</h2>
+      <p class="section-sub">Sem técnico, sem espera. Em menos de 5 minutos você já está assistindo.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num step-num-1">1</div>
+        <h3>Escolha seu plano</h3>
+        <p>Selecione o plano que faz mais sentido pra você — mensal, semestral ou anual.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num step-num-2">2</div>
+        <h3>Faça o pagamento</h3>
+        <p>Pix, cartão ou boleto. Pagamento 100% seguro e confirmado na hora.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num step-num-3">3</div>
+        <h3>Receba seu acesso</h3>
+        <p>Login e senha enviados direto no WhatsApp em até 5 minutos após o pagamento.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num step-num-4">4</div>
+        <h3>Comece a assistir</h3>
+        <p>Configure em qualquer aparelho com nosso guia e aproveite tudo sem travar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVICES -->
+  <section id="devices">
+    <div class="devices-wrap">
+      <div class="reveal">
+        <span class="section-tag">Compatibilidade</span>
+        <h2 class="section-title" style="text-align:left; margin-bottom:16px;">Funciona em<br/>qualquer dispositivo.</h2>
+        <p style="color:var(--muted); font-size:16px; line-height:1.7; margin-bottom:32px;">Não importa o aparelho — se tem internet, tem StreamMax. Configure uma vez e use em todos os dispositivos da sua casa.</p>
+        <div class="device-list">
+          <div class="device-item">
+            <div class="device-icon">📺</div>
+            <div class="device-name">Smart TV</div>
+          </div>
+          <div class="device-item">
+            <div class="device-icon">📱</div>
+            <div class="device-name">Celular</div>
+          </div>
+          <div class="device-item">
+            <div class="device-icon">💻</div>
+            <div class="device-name">Computador</div>
+          </div>
+          <div class="device-item">
+            <div class="device-icon">📟</div>
+            <div class="device-name">Tablet</div>
+          </div>
+          <div class="device-item">
+            <div class="device-icon">🎮</div>
+            <div class="device-name">Fire Stick</div>
+          </div>
+          <div class="device-item">
+            <div class="device-icon">📡</div>
+            <div class="device-name">TV Box</div>
+          </div>
+        </div>
+      </div>
+      <div class="devices-img reveal reveal-delay-2">
+        <img src="3.webp" alt="IPTV em Smart TV" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-header reveal">
+      <span class="section-tag">Planos e Preços</span>
+      <h2 class="section-title">Sem letras miúdas.<br/>Sem surpresas.</h2>
+      <p class="section-sub">Escolha o plano ideal e comece a assistir hoje. Cancele quando quiser, sem multa.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- MENSAL -->
+      <div class="plan-card reveal">
+        <div class="plan-name cyan">Mensal</div>
+        <div class="plan-price">
+          <span class="plan-currency">R$</span>
+          <span class="plan-amount cyan">39</span>
+          <span class="plan-period">,90/mês</span>
+        </div>
+        <div class="plan-billing">Cobrado mensalmente</div>
+        <div style="height:28px"></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            +80.000 canais ao vivo
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Qualidade Full HD / 4K
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            1 tela simultânea
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Suporte via WhatsApp
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cancele quando quiser
+          </li>
+          <li style="color: var(--muted)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Filmes e séries VOD
+          </li>
+        </ul>
+        <a href="https://wa.me/5500000000000" class="btn-plan btn-plan-outline" target="_blank" rel="noopener">Assinar Mensal</a>
+      </div>
+
+      <!-- SEMESTRAL (FEATURED) -->
+      <div class="plan-card featured reveal reveal-delay-1">
+        <div class="plan-popular">Mais Popular</div>
+        <div class="plan-name purple">Semestral</div>
+        <div class="plan-price">
+          <span class="plan-currency">R$</span>
+          <span class="plan-amount purple">24</span>
+          <span class="plan-period">,90/mês</span>
+        </div>
+        <div class="plan-billing">Cobrado a cada 6 meses · R$ 149,40</div>
+        <div class="plan-economy">Economize 37%</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            +80.000 canais ao vivo
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Qualidade 4K Ultra HD
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            2 telas simultâneas
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Suporte prioritário 24h
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cancele quando quiser
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            +50.000 filmes e séries VOD
+          </li>
+        </ul>
+        <a href="https://wa.me/5500000000000" class="btn-plan btn-plan-featured" target="_blank" rel="noopener">Assinar Semestral</a>
+      </div>
+
+      <!-- ANUAL -->
+      <div class="plan-card reveal reveal-delay-2">
+        <div class="plan-name green">Anual</div>
+        <div class="plan-price">
+          <span class="plan-currency">R$</span>
+          <span class="plan-amount green">17</span>
+          <span class="plan-period">,90/mês</span>
+        </div>
+        <div class="plan-billing">Cobrado anualmente · R$ 214,80</div>
+        <div class="plan-economy">Economize 55%</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            +80.000 canais ao vivo
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Qualidade 4K Ultra HD
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            2 telas simultâneas
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Suporte prioritário 24h VIP
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cancele quando quiser
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            +50.000 filmes e séries VOD
+          </li>
+        </ul>
+        <a href="https://wa.me/5500000000000" class="btn-plan btn-plan-outline" target="_blank" rel="noopener">Assinar Anual</a>
+      </div>
+
+    </div>
+    <p class="plan-guarantee reveal">
+      <strong>Garantia de 7 dias.</strong> Se não gostar, devolvemos 100% do seu dinheiro — sem perguntas.
+    </p>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-tag">Depoimentos</span>
+      <h2 class="section-title">+50.000 famílias<br/>já assistem com a gente</h2>
+      <p class="section-sub">Não é propaganda. É o que nossos assinantes falam por aí.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Cancelei a NET depois de 8 anos. Pagava R$ 280 por mês e assistia só 10% dos canais. Hoje pago R$ 24,90 e tenho acesso a tudo. Melhor decisão da minha vida."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Roberto Almeida</div>
+            <div class="testi-city">São Paulo, SP · Assinante há 14 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Sou louca por futebol e não perco um jogo do Flamengo. O Premiere funciona perfeitamente, sem travar, em 4K. O suporte no WhatsApp responde na hora que preciso."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg, var(--purple), #ec4899);">F</div>
+          <div>
+            <div class="testi-name">Fernanda Costa</div>
+            <div class="testi-city">Rio de Janeiro, RJ · Assinante há 8 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Configurei em 3 minutos na minha Smart TV. Toda a família usa ao mesmo tempo — eu na TV, minha esposa no celular. Nunca trava, nunca cai. Simplesmente funciona."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg, var(--green), #16a34a);">M</div>
+          <div>
+            <div class="testi-name">Marcos Souza</div>
+            <div class="testi-city">Belo Horizonte, MG · Assinante há 22 meses</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-header reveal">
+      <span class="section-tag">Dúvidas Frequentes</span>
+      <h2 class="section-title">Temos as respostas</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>O que é IPTV e como funciona?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">IPTV é televisão via internet — você assiste canais ao vivo, filmes e séries pelo seu Wi-Fi ou dados móveis, sem precisar de antena, cabo ou operadora de TV. Funciona igual ao Netflix, mas com canais ao vivo e muito mais conteúdo.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>Em quais dispositivos funciona?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">Funciona em Smart TV (Samsung, LG, Philips e outras), Android TV Box, Fire Stick, computadores (Windows e Mac), celulares e tablets (Android e iPhone/iPad). Se tem internet, funciona com StreamMax.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>Qual a velocidade de internet necessária?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">Para HD recomendamos 10 Mbps, para Full HD 20 Mbps e para 4K Ultra HD pelo menos 30 Mbps. A maioria das conexões domésticas atende perfeitamente. Conexões via celular (4G/5G) também funcionam muito bem.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>Posso cancelar quando quiser?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">Sim, sem fidelidade e sem multa. Você pode cancelar a qualquer momento via WhatsApp. Oferecemos também garantia de 7 dias: se não ficar satisfeito por qualquer motivo, devolvemos 100% do valor pago.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>Como recebo meu acesso após o pagamento?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">Logo após a confirmação do pagamento (geralmente em menos de 5 minutos), enviamos suas credenciais de acesso diretamente pelo WhatsApp, junto com um guia de instalação personalizado para o seu dispositivo.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          <span>Quais formas de pagamento são aceitas?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a">Aceitamos Pix (aprovação instantânea), cartão de crédito (à vista ou parcelado) e boleto bancário. O Pix é a forma mais rápida — seu acesso é liberado em minutos.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="cta">
+    <div class="cta-box reveal">
+      <div class="cta-glow"></div>
+      <h2>Chega de pagar caro<br/>pela metade do conteúdo.</h2>
+      <p>Junte-se a mais de 50.000 famílias que já economizam centenas de reais por mês assistindo StreamMax.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="#pricing" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Assinar Agora
+        </a>
+        <a href="https://wa.me/5500000000000" class="btn-secondary" target="_blank" rel="noopener">
+          Falar com Especialista
+        </a>
+      </div>
+      <p style="margin-top:24px; margin-bottom:0; font-size:13px;">
+        <span style="color:var(--green); font-weight:600;">✓ Garantia de 7 dias</span> &nbsp;·&nbsp;
+        <span style="color:var(--muted);">Sem fidelidade</span> &nbsp;·&nbsp;
+        <span style="color:var(--muted);">Acesso em 5 minutos</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">StreamMax</div>
+      <div class="footer-links">
+        <a href="#features">Recursos</a>
+        <a href="#pricing">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="footer-copy">© 2025 StreamMax IPTV. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+    });
+
+    // Animate stat numbers
+    function animateCount(el, target, suffix) {
+      let start = 0;
+      const duration = 1800;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target).toLocaleString('pt-BR') + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          statsObserver.unobserve(e.target);
+          const nums = e.target.querySelectorAll('.stat-num');
+          const data = [
+            { target: 80000, suffix: 'K+', display: '80K+' },
+            { target: 50000, suffix: 'K+', display: '50K+' },
+            { target: null,  suffix: '',   display: '4K'   },
+            { target: 99.9, suffix: '%',  display: '99.9%' },
+          ];
+          nums.forEach((n, i) => {
+            if (data[i].target !== null && !isNaN(data[i].target) && Number.isInteger(data[i].target)) {
+              animateCount(n, data[i].target / 1000, 'K+');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.getElementById('stats');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Nav scroll style
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      navEl.style.borderBottomColor = window.scrollY > 20 ? 'rgba(0,229,255,0.1)' : 'rgba(255,255,255,0.08)';
+    }, { passive: true });
+  </script>
+</body>
+</html>
